@@ -1,7 +1,7 @@
 const CACHE='qcm-trainer-v23';
 const APP='./app-v5.html';
 
-self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(['./','./index.html','./app-v5.html','./import-app-builder.html','./import-platform-developer.html','./manifest.webmanifest'])).then(()=>self.skipWaiting()))});
+self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(['./','./index.html','./app-v5.html','./import-app-builder.html','./import-platform-developer.html','./import-data-cloud-360.html','./manifest.webmanifest'])).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key))).then(()=>self.clients.claim()))});
 
 function patchMultiAnswerSupport(html){
